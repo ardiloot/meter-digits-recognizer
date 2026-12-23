@@ -1,5 +1,6 @@
 [![PyPI version](https://img.shields.io/pypi/v/meter-digits-recognizer)](https://pypi.org/project/meter-digits-recognizer/)
 [![Python](https://img.shields.io/pypi/pyversions/meter-digits-recognizer)](https://pypi.org/project/meter-digits-recognizer/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Pytest](https://github.com/ardiloot/meter-digits-recognizer/actions/workflows/pytest.yml/badge.svg)](https://github.com/ardiloot/meter-digits-recognizer/actions/workflows/pytest.yml)
 [![Pre-commit](https://github.com/ardiloot/meter-digits-recognizer/actions/workflows/pre-commit.yml/badge.svg)](https://github.com/ardiloot/meter-digits-recognizer/actions/workflows/pre-commit.yml)
 [![Publish to PyPI](https://github.com/ardiloot/meter-digits-recognizer/actions/workflows/publish.yml/badge.svg)](https://github.com/ardiloot/meter-digits-recognizer/actions/workflows/publish.yml)
@@ -86,3 +87,7 @@ For pre-releases (e.g. `v1.0.0rc1`), check **Set as a pre-release** to publish t
 ## Credits
 
 Dataset and inspiration: [jomjol/neural-network-digital-counter-readout](https://github.com/jomjol/neural-network-digital-counter-readout).
+
+## License
+
+The code and packaging are licensed under the MIT License — see [LICENSE](https://github.com/ardiloot/meter-digits-recognizer/blob/master/LICENSE). Training images originating from [jomjol/neural-network-digital-counter-readout](https://github.com/jomjol/neural-network-digital-counter-readout) have no upstream license and are excluded from this grant.
