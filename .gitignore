@@ -1,7 +1,10 @@
 venv/
+.venv/
 .history/
 *.egg-info/
 *.code-workspace
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+dist/

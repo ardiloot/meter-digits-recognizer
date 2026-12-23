@@ -1,0 +1,42 @@
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # The version comes from the tag
+      - name: Check that the release is from master
+        if: ${{ !github.event.release.prerelease }}
+        run: git merge-base --is-ancestor HEAD origin/master || { echo "::error::This release is not from the master branch."; exit 1; }
+      - uses: astral-sh/setup-uv@v7
+      - name: Run checks
+        run: |
+          uv sync --locked
+          uv run ruff check
+          uv run ty check
+          uv run pytest
+      - name: Build
+        run: uv build
+      - name: Upload to PyPI
+        if: ${{ !github.event.release.prerelease }}
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          user: __token__
+          password: ${{ secrets.PYPI_API_TOKEN }}
+      - name: Upload a pre-release to TestPyPI
+        if: ${{ github.event.release.prerelease }}
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          user: __token__
+          password: ${{ secrets.TEST_PYPI_API_TOKEN }}

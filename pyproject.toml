@@ -1,45 +1,52 @@
 [build-system]
-requires = [
-    "setuptools>=62",
-    "setuptools_scm"
-]
+requires = ["setuptools>=62", "setuptools_scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "meter-digits-recognizer"
+description = "Recognize the digits of utility meters, with only NumPy"
 readme = "README.md"
-requires-python = ">=3.10.0"
+requires-python = ">=3.12"
 classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
 ]
-dependencies = [
-    "numpy",
-    "opencv-python",
-]
+dependencies = ["numpy"]
 dynamic = ["version"]
 
 [project.urls]
 repository = "https://github.com/ardiloot/meter-digits-recognizer"
 
-[project.optional-dependencies]
-dev = [
-    "matplotlib",
-    "flake8",
-    "pytest",
-    "pip-tools",
-    "ipykernel",
-    "ipympl",
-    "Pillow",
-    "torch",
-    "torchvision",
-    "torchsummary",
-    "onnx",
-]
+[dependency-groups]
+dev = ["opencv-python-headless", "pre-commit", "pre-commit-uv", "pytest", "ruff", "ty"]
+train = ["torch", "torchvision"]
 
 [tool.setuptools]
-packages = [
-    "meter_digits_recognizer",
-]
+packages = ["meter_digits_recognizer"]
+package-data = { meter_digits_recognizer = ["model.npz", "py.typed"] }
 
 [tool.setuptools_scm]
+
+# The network is small, so training it does not need a graphics card
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
+[tool.ty.src]
+include = ["meter_digits_recognizer", "tests"]
