@@ -1,26 +1,49 @@
 [build-system]
-requires = ["setuptools>=62", "setuptools_scm"]
+requires = ["setuptools>=77", "setuptools_scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "meter-digits-recognizer"
-description = "Recognize the digits of utility meters, with only NumPy"
+description = "Recognize digits on mechanical water, gas, and electricity meters with a NumPy-only neural network"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
+authors = [
+    { name = "Ardi Loot", email = "ardi.loot@outlook.com" },
+]
+keywords = [
+    "meter",
+    "utility-meter",
+    "water-meter",
+    "gas-meter",
+    "electricity-meter",
+    "digits",
+    "ocr",
+    "neural-network",
+    "numpy",
+    "home-assistant",
+]
 classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Image Recognition",
     "Typing :: Typed",
 ]
 dependencies = ["numpy"]
 dynamic = ["version"]
 
 [project.urls]
-repository = "https://github.com/ardiloot/meter-digits-recognizer"
+Homepage = "https://github.com/ardiloot/meter-digits-recognizer"
+Repository = "https://github.com/ardiloot/meter-digits-recognizer"
+Changelog = "https://github.com/ardiloot/meter-digits-recognizer/releases"
+"Bug Tracker" = "https://github.com/ardiloot/meter-digits-recognizer/issues"
 
 [dependency-groups]
 dev = ["opencv-python-headless", "pre-commit", "pre-commit-uv", "pytest", "ruff", "ty"]
