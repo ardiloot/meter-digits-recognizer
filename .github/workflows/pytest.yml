@@ -1,35 +1,26 @@
 name: Pytest
 
-on: [push]
+on:
+  pull_request:
+  push:
+    branches: [master]
 
 jobs:
-  build:
-
+  test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.11']
-
+        python-version: ["3.12", "3.15"]  # The oldest and the newest
     steps:
-    - uses: actions/checkout@v2
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-    - name: Install package
-      run: |
-        pip install .
-    - name: Lint with flake8
-      run: |
-        pip install pytest flake8
-        # stop the build if there are Python syntax errors or undefined names
-        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
-    - name: Test with pytest
-      run: |
-        pytest
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Test with pytest
+        run: uv run pytest
+      - name: Check that it installs on Alpine Linux without compiling
+        run: |
+          uv build
+          docker run --rm -v "$PWD/dist:/dist" "python:${{ matrix.python-version }}-alpine" sh -c "pip install --only-binary :all: /dist/*.whl && python -c 'import numpy as np; from meter_digits_recognizer import MeterDigitsRecognizer; MeterDigitsRecognizer().run([np.zeros((32, 20, 3), dtype=np.uint8)])'"

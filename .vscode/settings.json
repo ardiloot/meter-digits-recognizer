@@ -1,9 +1,6 @@
 {
-    "python.linting.flake8Enabled": true,
-    "python.linting.enabled": true,
-    "python.linting.flake8Args": [
-        "--max-line-length=120",
-        "--ignore=E124,E128,E261,W293,W504,F722",
-    ],
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff"
+    },
     "python.analysis.typeCheckingMode": "basic"
 }

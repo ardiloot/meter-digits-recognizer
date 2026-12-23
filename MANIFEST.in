@@ -1,9 +1,5 @@
-prune images
 prune .github
 prune .vscode
+prune images
 prune tests
-exclude .gitignore
-exclude *.ipynb
-exclude *.png
-exclude *.txt
-exclude *.md
+exclude .gitignore .pre-commit-config.yaml *.png train.py uv.lock
