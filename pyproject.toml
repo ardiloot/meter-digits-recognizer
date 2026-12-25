@@ -47,7 +47,7 @@ Changelog = "https://github.com/ardiloot/meter-digits-recognizer/releases"
 
 [dependency-groups]
 dev = ["opencv-python-headless", "pre-commit", "pre-commit-uv", "pytest", "ruff", "ty"]
-train = ["torch", "torchvision"]
+train = ["pillow", "torch"]
 
 [tool.setuptools]
 packages = ["meter_digits_recognizer"]
@@ -58,7 +58,6 @@ package-data = { meter_digits_recognizer = ["model.npz", "py.typed"] }
 # The network is small, so training it does not need a graphics card
 [tool.uv.sources]
 torch = { index = "pytorch-cpu" }
-torchvision = { index = "pytorch-cpu" }
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
