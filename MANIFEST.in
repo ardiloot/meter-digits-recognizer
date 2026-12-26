@@ -2,4 +2,4 @@ prune .github
 prune .vscode
 prune images
 prune tests
-exclude .gitignore .pre-commit-config.yaml *.png train.py uv.lock
+exclude .gitignore .pre-commit-config.yaml *.png *.py uv.lock
